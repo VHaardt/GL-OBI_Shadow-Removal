@@ -2,7 +2,7 @@ ipdb==0.13.13
 matplotlib==3.8.3
 numpy==2.2.2
 opencv_python==4.9.0.80
-Pillow==12.2.0
+Pillow==13.0.0
 scipy==1.15.1
 skimage==0.0
 torch==2.2.1
