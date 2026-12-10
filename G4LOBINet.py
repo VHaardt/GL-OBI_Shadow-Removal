@@ -104,13 +104,13 @@ if __name__ == "__main__":
     if opt.resnet_path != "":
         if opt.resnet_size == 'S':
             resnet = CustomResNet50().to(device)
-            resnet.load_state_dict(torch.load(opt.resnet_path))
+            resnet.load_state_dict(torch.load(opt.resnet_path, weights_only=True))
             resnet.eval()
             for param in resnet.parameters():
                 param.requires_grad = False
         else:
             resnet = CustomResNet101().to(device)
-            resnet.load_state_dict(torch.load(opt.resnet_path))
+            resnet.load_state_dict(torch.load(opt.resnet_path, weights_only=True))
             resnet.eval()
             for param in resnet.parameters():
                 param.requires_grad = False

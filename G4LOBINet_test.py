@@ -56,13 +56,13 @@ if __name__ == "__main__":
 
     # Load UNet model
     unet = UNetTranslator_S(in_channels=5, out_channels=6, deconv=False, local=0).to(device)
-    unet.load_state_dict(torch.load(opt.local_model_path))
+    unet.load_state_dict(torch.load(opt.local_model_path, weights_only=True))
     unet.eval()
 
     # Load ResNet model
     if opt.global_model_path:
         resnet = CustomResNet50().to(device)
-        resnet.load_state_dict(torch.load(opt.global_model_path))
+        resnet.load_state_dict(torch.load(opt.global_model_path, weights_only=True))
     else:
         raise ValueError("No ResNet weights provided, specify the path using --global_model_path")
     resnet.eval()
