@@ -56,7 +56,7 @@ if __name__ == "__main__":
 
     # Load UNet model
     unet = UNetTranslator_S(in_channels=5, out_channels=6, deconv=False, local=0).to(device)
-    unet.load_state_dict(torch.load(opt.model_path))
+    unet.load_state_dict(torch.load(opt.model_path, weights_only=True))
     unet.eval()
 
     Tensor = torch.cuda.FloatTensor if opt.gpu >= 0 else torch.FloatTensor

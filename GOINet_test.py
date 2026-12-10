@@ -58,7 +58,7 @@ if __name__ == "__main__":
 
     # Call trained model
     resnet = CustomResNet50().to(device)
-    resnet.load_state_dict(torch.load(opt.model_path))
+    resnet.load_state_dict(torch.load(opt.model_path, weights_only=True))
     resnet.eval()
 
     Tensor = torch.cuda.FloatTensor if opt.gpu >= 0 else torch.FloatTensor
